@@ -277,3 +277,16 @@ fi
 if [[ -d .cargo && "$PATH" != *"cargo"* ]]; then
   export PATH="$PATH:$HOME/.cargo/bin"
 fi
+
+function zshaddhistory() {
+  emulate -L zsh
+  setopt localoptions
+  setopt rematchpcre
+
+  # Ignore commands containing a standalone hex hash (7-40 chars) OR a standard UUID
+  if [[ "$1" =~ '[ =]([0-9a-fA-F]{7,40}|[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})\b' ]]; then
+    return 1
+  fi
+
+  return 0
+}
